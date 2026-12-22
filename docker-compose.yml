@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17
+    container_name: sidequest-db
+    environment:
+      POSTGRES_DB: sidequest
+      POSTGRES_USER: sidequest
+      POSTGRES_PASSWORD: sidequest
+    ports:
+      - "5433:5432"
+    volumes:
+      - sidequest-data:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama
+    container_name: sidequest-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  sidequest-data:
+  ollama-data:

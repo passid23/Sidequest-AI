@@ -1,0 +1,16 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Node
+node_modules/
+dist/
+
+# Maven
+target/
+
+# Env / OS
+.env
+*.local
+.DS_Store
