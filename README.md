@@ -5,7 +5,7 @@ konkrete Sidequest an einem echten Ort in der Nähe erstellt – mit XP, Level, 
 
 | Teil | Technik | Ordner |
 |------|---------|--------|
-| Frontend | React + TypeScript, Vite (mobile first, ab 360 px) | `spacemission_frontend/` |
+| Frontend | React + TypeScript, Vite (mobile first, ab 360 px) | `sidequest-frontend/` |
 | Backend | Java 21+, Spring Boot 4, REST/JSON unter `/api` | `sidequest_backend/` |
 | Datenbank | PostgreSQL 17 (Docker) | `docker-compose.yml` |
 | Orte | OpenStreetMap: Overpass-API, Fallback Nominatim (ohne API-Key) | |
@@ -27,7 +27,7 @@ konkrete Sidequest an einem echten Ort in der Nähe erstellt – mit XP, Level, 
    ```
 3. **Frontend** (http://localhost:5173, leitet `/api` an das Backend weiter):
    ```
-   cd spacemission_frontend
+   cd sidequest-frontend
    npm install
    npm run dev
    ```
@@ -49,7 +49,7 @@ Weitere Werte stehen in
 
 ```
 cd sidequest_backend && ./mvnw test      # H2 in-memory, externe Dienste werden simuliert
-cd spacemission_frontend && npm run lint && npm run build
+cd sidequest-frontend && npm run lint && npm run build
 ```
 
 ## Ablauf der Quest-Generierung (US-04)
