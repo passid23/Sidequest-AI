@@ -157,7 +157,7 @@ public class QuestGenerator {
         return p.toString();
     }
 
-    /** JSON-Schema fuer die strukturierte Ausgabe von Ollama. */
+    /** JSON-Schema fuer die strukturierte Ausgabe des LLM. */
     static JsonNode schema(Context ctx) {
         ObjectNode schema = Http.JSON.createObjectNode();
         schema.put("type", "object");

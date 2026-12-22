@@ -10,7 +10,7 @@ konkrete Sidequest an einem echten Ort in der Nähe erstellt – mit XP, Level, 
 | Datenbank | PostgreSQL 17 (Docker) | `docker-compose.yml` |
 | Orte | OpenStreetMap: Overpass-API, Fallback Nominatim (ohne API-Key) | |
 | Wetter | Open-Meteo (ohne API-Key) | |
-| Quest-Texte | LLM lokal über Ollama (Docker, `/api/chat` mit JSON-Schema) | `docker-compose.yml` |
+| Quest-Texte | LLM lokal über Ollama (Docker, `/api/chat` mit JSON-Schema) oder über OpenRouter (API-Key) | `docker-compose.yml` |
 
 ## Starten
 
@@ -32,11 +32,25 @@ konkrete Sidequest an einem echten Ort in der Nähe erstellt – mit XP, Level, 
    npm run dev
    ```
 
-### Konfiguration (Umgebungsvariablen)
+### OpenRouter statt Ollama
+
+1. `.env.example` im Projektordner als `.env` kopieren und den API-Key bei `OPENROUTER_API_KEY` eintragen
+   (ohne Anführungszeichen; `.env` wird nicht eingecheckt).
+2. Optional andere Modelle wählen (IDs von https://openrouter.ai/models): `sidequest.openrouter.models` in
+   `sidequest_backend/src/main/resources/application.properties`, mit Komma getrennt. Ist ein Modell nicht erreichbar
+   oder überlastet, nimmt OpenRouter automatisch das nächste.
+3. Backend neu starten. Im Log steht dann `LLM: OpenRouter, Modelle …`. Ollama wird nicht gebraucht, für die Datenbank
+   reicht `docker compose up -d db`.
+
+Ohne API-Key wird wie bisher Ollama verwendet.
+
+### Konfiguration (Umgebungsvariablen oder `.env`)
 
 | Variable | Standard |
 |----------|----------|
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | `jdbc:postgresql://localhost:5433/sidequest`, `sidequest`, `sidequest` |
+| `OPENROUTER_API_KEY` | leer (= Ollama verwenden) |
+| `OPENROUTER_MODELS` | Nemotron 3 Ultra, Nemotron 3.5 Super, Gemma 4 31B (jeweils `:free`) |
 | `OLLAMA_URL` | `http://localhost:11434` |
 | `OLLAMA_MODEL` | `llama3.2` |
 | `GENERATION_TIMEOUT` | `90` (Sekunden für das LLM inkl. Wiederholungen) |
