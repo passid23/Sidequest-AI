@@ -99,9 +99,9 @@ class OpenRouterTests {
     @Test
     void apiKeyDecidesWhichClientIsUsed() {
         context.run(c -> assertThat(c.getBean(LlmClient.class)).isInstanceOf(OllamaClient.class));
-        context.withPropertyValues("sidequest.openrouter.api-key=k", "sidequest.openrouter.model=a/b")
+        context.withPropertyValues("sidequest.openrouter.api-key=k", "sidequest.openrouter.models=a/b,c/d")
                 .run(c -> assertThat(c.getBean(LlmClient.class)).isInstanceOf(OpenRouterClient.class));
         context.withPropertyValues("sidequest.openrouter.api-key=k")
-                .run(c -> assertThat(c).getFailure().rootCause().hasMessageContaining("sidequest.openrouter.model"));
+                .run(c -> assertThat(c).getFailure().rootCause().hasMessageContaining("sidequest.openrouter.models"));
     }
 }
