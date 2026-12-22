@@ -6,8 +6,9 @@ export function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <div className={`logo logo-${size}`}>
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />
-        <path d="M32 13l4.6 14.4L51 32l-14.4 4.6L32 51l-4.6-14.4L13 32l14.4-4.6z" fill="var(--amber)" />
+        <rect x="6" y="6" width="54" height="54" fill="var(--ink)" />
+        <rect x="2" y="2" width="54" height="54" fill="var(--lime)" stroke="var(--ink)" strokeWidth="4" />
+        <path d="M29 12l4.2 12.8L46 29l-12.8 4.2L29 46l-4.2-12.8L12 29l12.8-4.2z" fill="var(--ink)" />
       </svg>
       <span>
         Sidequest <b>AI</b>
