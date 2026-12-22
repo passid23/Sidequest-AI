@@ -1,6 +1,6 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { useParallax, useReveal, useScrolled } from '../../components/hooks'
+import { useReveal, useScrolled } from '../../components/hooks'
 import { Logo } from '../../components/ui'
 import './landing.css'
 
@@ -42,129 +42,138 @@ function SiteNav() {
   )
 }
 
-/**
- * Abendszene: Wanderer auf einem Hügelkamm vor großer, warmer Sonne.
- * TODO: Bild ersetzen – echtes Foto/Loop-Video (Person im Profil, Gegenlicht, warm gegradet), WebP/AVIF + Poster.
- */
-function HeroScene() {
-  return (
-    <svg className="hero-scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0b0b0a" />
-          <stop offset="0.55" stopColor="#1a130b" />
-          <stop offset="0.8" stopColor="#2a1c0e" />
-        </linearGradient>
-        <radialGradient id="glow" cx="900" cy="600" r="620" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#fff1d6" stopOpacity="1" />
-          <stop offset="0.14" stopColor="#f2c584" stopOpacity="0.95" />
-          <stop offset="0.32" stopColor="#e2a35a" stopOpacity="0.55" />
-          <stop offset="0.6" stopColor="#a8692e" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#0b0b0a" stopOpacity="0" />
-        </radialGradient>
-        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="14" />
-        </filter>
-      </defs>
-      <rect width="1440" height="900" fill="url(#sky)" />
-      <circle cx="900" cy="600" r="620" fill="url(#glow)" />
-      <circle cx="900" cy="630" r="135" fill="#ffe2b0" filter="url(#soft)" />
-      {/* Hügel, von hinten nach vorne */}
-      <path d="M0 640 C 220 590 420 610 640 585 S 1100 600 1440 560 V900 H0Z" fill="#1c140c" opacity="0.9" />
-      <path d="M0 700 C 260 655 520 690 760 660 S 1180 650 1440 680 V900 H0Z" fill="#110d08" />
-      <path d="M0 770 C 300 715 600 735 880 708 S 1290 700 1440 730 V900 H0Z" fill="#070605" />
-      {/* Weg mit warmem Streiflicht */}
-      <path d="M560 900 C 700 820 800 760 872 712" fill="none" stroke="#e2b36f" strokeOpacity="0.22" strokeWidth="3" />
-      {/* Wanderer im Profil, mit Rucksack */}
-      <g fill="#050504" transform="translate(872 708)">
-        <circle cx="0" cy="-104" r="11" />
-        <path d="M-9 -92 h17 l5 44 h-26z" />
-        <path d="M-20 -88 h12 v34 h-14z" />
-        <path d="M-4 -50 l-13 50 h8 l12 -40 l10 40 h8 l-11 -50z" />
-        <path d="M8 -86 l14 26 l-4 3 l-15 -22z" />
-      </g>
-    </svg>
-  )
-}
+/* ---------- Hero ---------- */
 
-function HeroFacts() {
-  const facts = [
-    ['Echte Orte', 'aus OpenStreetMap'],
-    ['Live-Wetter', 'drinnen oder draußen'],
-    ['XP & Level', 'mit Wochen-Streak'],
-  ]
+/** Beispiel-Quest als Karte, leicht schräg gestapelt. */
+function HeroVisual() {
   return (
-    <ul className="hero-facts" data-reveal style={delay(450)}>
-      {facts.map(([title, text]) => (
-        <li key={title}>
-          <strong>{title}</strong>
-          <span>{text}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="hero-visual" aria-hidden="true">
+      <div className="hero-stack hero-stack-back" />
+      <div className="hero-stack hero-stack-mid" />
+      <article className="demo-card">
+        <header className="demo-card-head">
+          <span className="demo-diff">●●</span>
+          <p className="demo-title">Der große Kuchen-Check</p>
+        </header>
+        <div className="demo-card-body">
+          <p className="demo-meta mono">Café · 450 m · 60 Min · 10 € p. P.</p>
+          <ul className="demo-steps">
+            <li className="done">
+              <span className="demo-check" />
+              Fensterplatz schnappen
+            </li>
+            <li className="done">
+              <span className="demo-check" />
+              Drei Kuchen bestellen
+            </li>
+            <li>
+              <span className="demo-check" />
+              Den Sieger küren
+            </li>
+          </ul>
+        </div>
+        <footer className="demo-card-foot">
+          <span>🌤 18 °C, leicht bewölkt</span>
+          <span className="pill pill-lime">+200 XP</span>
+        </footer>
+      </article>
+      <span className="sticker sticker-burst">
+        +200
+        <br />
+        XP
+      </span>
+      <span className="sticker sticker-tag">📍 echt. in deiner Nähe.</span>
+    </div>
   )
 }
 
 function Hero() {
-  const sceneRef = useRef<HTMLDivElement>(null)
-  useParallax(sceneRef, 0.12)
+  const facts = [
+    ['Echte Orte', 'aus OpenStreetMap', 'lime'],
+    ['Live-Wetter', 'drinnen oder draußen', 'blue'],
+    ['XP & Level', 'mit Wochen-Streak', 'pink'],
+  ]
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-card">
-        <div className="hero-scene" ref={sceneRef}>
-          <HeroScene />
-        </div>
-        <div className="hero-shade" aria-hidden="true" />
+      <div className="container hero-grid">
         <div className="hero-content">
-          <p className="hero-check" data-reveal>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 8.5l3 3 7-7" />
-            </svg>
+          <p className="pill pill-paper hero-check" data-reveal>
+            <span className="dot" aria-hidden="true" />
             Echte Orte · Echtes Wetter · Gleich um die Ecke
           </p>
-          <h1 id="hero-title" className="display" data-reveal style={delay(120)}>
+          <h1 id="hero-title" className="display" data-reveal style={delay(100)}>
             Stop scrolling.
             <br />
-            Start living.
+            <span className="mark">Start living.</span>
           </h1>
-          <p className="hero-lead" data-reveal style={delay(240)}>
+          <p className="hero-lead" data-reveal style={delay(200)}>
             Sidequest AI macht aus freier Zeit eine konkrete Mission an einem echten Ort in deiner Nähe. Passend zu
             Zeit, Budget, Wetter und Laune.
           </p>
-          <div className="hero-actions" data-reveal style={delay(340)}>
-            <Link to="/registrieren" className="btn btn-primary">
-              Loslegen
+          <div className="hero-actions" data-reveal style={delay(300)}>
+            <Link to="/registrieren" className="btn btn-primary btn-lg">
+              Loslegen →
             </Link>
-            <a href="#ablauf" className="btn btn-glass">
+            <a href="#ablauf" className="btn btn-secondary btn-lg">
               So funktioniert's
             </a>
           </div>
-          <HeroFacts />
+          <ul className="hero-facts" data-reveal style={delay(400)}>
+            {facts.map(([title, text, tone]) => (
+              <li key={title} className={`tone-${tone}`}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div data-reveal style={delay(250)}>
+          <HeroVisual />
         </div>
       </div>
     </section>
   )
 }
 
-function SectionHeader({ kicker, title, lead, id }: { kicker: string; title: ReactNode; lead: string; id: string }) {
+function Marquee() {
+  const words = ['Echte Orte', 'Live-Wetter', 'XP sammeln', 'Level steigen', 'Offline abhaken', 'Raus da']
+  const row = words.map((w) => (
+    <span key={w}>
+      {w} <i>✦</i>
+    </span>
+  ))
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        <div>{row}</div>
+        <div>{row}</div>
+      </div>
+    </div>
+  )
+}
+
+function SectionHeader({ no, kicker, title, lead, id }: { no: string; kicker: string; title: ReactNode; lead: string; id: string }) {
   return (
     <div className="section-head">
       <div data-reveal>
-        <p className="kicker">{kicker}</p>
+        <p className="kicker">
+          <span className="kicker-no">{no}</span>
+          {kicker}
+        </p>
         <h2 id={id} className="h2">
           {title}
         </h2>
       </div>
-      <p className="section-lead" data-reveal style={delay(150)}>
+      <p className="section-lead" data-reveal style={delay(120)}>
         {lead}
       </p>
     </div>
   )
 }
 
-/* ---------- Kleine Glas-Overlays für die Ablauf-Karten ---------- */
+/* ---------- Kleine UI-Ausschnitte für die Ablauf-Karten ---------- */
 
-function OverlayInputs() {
+function MiniInputs() {
   const rows = [
     ['Zeit', '120 Min'],
     ['Budget', '10 € p. P.'],
@@ -172,9 +181,9 @@ function OverlayInputs() {
     ['Stimmung', 'Gesellig'],
   ]
   return (
-    <div className="glass-ui">
-      <p className="glass-kicker">Deine Angaben</p>
-      <dl className="glass-rows">
+    <div className="mini-ui">
+      <p className="mini-kicker">Deine Angaben</p>
+      <dl className="mini-rows">
         {rows.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
@@ -186,30 +195,30 @@ function OverlayInputs() {
   )
 }
 
-function OverlayQuest() {
+function MiniQuest() {
   return (
-    <div className="glass-ui">
-      <p className="glass-kicker">Neue Sidequest</p>
-      <p className="glass-title">Der große Kuchen-Check</p>
-      <p className="glass-meta mono">Café · 450 m · 60 Min</p>
-      <span className="glass-badge mono">+200 XP</span>
+    <div className="mini-ui">
+      <p className="mini-kicker">Neue Sidequest</p>
+      <p className="mini-title">Der große Kuchen-Check</p>
+      <p className="mini-meta mono">Café · 450 m · 60 Min</p>
+      <span className="pill pill-lime mono">+200 XP</span>
     </div>
   )
 }
 
-function OverlaySteps() {
+function MiniSteps() {
   const steps: [string, boolean][] = [
     ['Fensterplatz schnappen', true],
     ['Drei Kuchen bestellen', true],
     ['Den Sieger küren', false],
   ]
   return (
-    <div className="glass-ui">
-      <p className="glass-kicker">Unterwegs · 2 von 3</p>
-      <ul className="glass-steps">
+    <div className="mini-ui">
+      <p className="mini-kicker">Unterwegs · 2 von 3</p>
+      <ul className="mini-steps">
         {steps.map(([text, done]) => (
           <li key={text} className={done ? 'done' : ''}>
-            <span className="glass-check" aria-hidden="true" />
+            <span className="demo-check" aria-hidden="true" />
             {text}
           </li>
         ))}
@@ -218,20 +227,20 @@ function OverlaySteps() {
   )
 }
 
-function OverlayProgress() {
+function MiniProgress() {
   const weeks = [2, 3, 1, 3, 4, 3]
   return (
-    <div className="glass-ui">
-      <p className="glass-kicker">Level 3 · 4 Wochen Streak</p>
-      <div className="glass-bars" aria-hidden="true">
+    <div className="mini-ui">
+      <p className="mini-kicker">Level 3 · 4 Wochen Streak</p>
+      <div className="mini-bars" aria-hidden="true">
         {weeks.map((h, i) => (
           <span key={i} style={{ height: `${h * 22}%` }} />
         ))}
       </div>
-      <div className="glass-axis mono">
-        <span>Heute</span>
-        <span>3 Wo.</span>
+      <div className="mini-axis mono">
         <span>6 Wo.</span>
+        <span>3 Wo.</span>
+        <span>Heute</span>
       </div>
     </div>
   )
@@ -241,56 +250,276 @@ const STEPS = [
   {
     title: 'Angaben machen',
     text: 'Zeit, Budget, Gruppe und Stimmung wählen. Standort und Wetter kommen automatisch dazu.',
-    overlay: <OverlayInputs />,
+    visual: <MiniInputs />,
   },
   {
     title: 'Quest bekommen',
     text: 'Die KI baut aus echten Orten in deiner Nähe eine konkrete Mission. Passt nicht? Nächste.',
-    overlay: <OverlayQuest />,
+    visual: <MiniQuest />,
   },
   {
     title: 'Unterwegs abhaken',
     text: 'Schritt für Schritt, auch ohne Netz. Das Handy bleibt dabei meistens in der Tasche.',
-    overlay: <OverlaySteps />,
+    visual: <MiniSteps />,
   },
   {
     title: 'XP sammeln',
     text: 'Für jede Quest gibt es XP. Level steigen, Streak halten und sehen, was du schon erlebt hast.',
-    overlay: <OverlayProgress />,
+    visual: <MiniProgress />,
   },
 ]
 
 function HowItWorks() {
   return (
-    <section className="section section-light" id="ablauf" aria-labelledby="ablauf-title">
+    <section className="section" id="ablauf" aria-labelledby="ablauf-title">
       <div className="container">
         <SectionHeader
           id="ablauf-title"
-          kicker="01 · So funktioniert's"
+          no="01"
+          kicker="So funktioniert's"
           title={
             <>
-              Vier Schritte vom Sofa
-              <br />
-              nach draußen.
+              Vier Schritte vom Sofa <span className="mark">nach draußen.</span>
             </>
           }
           lead="Keine Planung, kein Gruppenchat mit 40 Nachrichten. Du sagst, was geht, Sidequest AI macht daraus eine Mission."
         />
         <ol className="steps-grid">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="step-card" data-reveal style={delay(i * 120)}>
-              {/* TODO: Bild ersetzen – Foto passend zum Schritt (warm, Gegenlicht, keine Gesichter frontal) */}
-              <div className={`step-visual scene-${i + 1}`}>
+            <li key={step.title} className={`step-card step-${i + 1}`} data-reveal style={delay(i * 100)}>
+              <div className="step-visual">
                 <span className="step-no mono">0{i + 1}</span>
-                {step.overlay}
+                {step.visual}
               </div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+              <div className="step-body">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </div>
     </section>
+  )
+}
+
+/* ---------- Was dich erwartet ---------- */
+
+const FEATURES = [
+  {
+    icon: '📍',
+    title: 'Echte Orte',
+    text: 'Cafés, Parks, Museen und mehr aus OpenStreetMap. Geschlossene Orte werden laut Öffnungszeiten aussortiert.',
+  },
+  {
+    icon: '🌦',
+    title: 'Live-Wetter',
+    text: 'Regnet es, schlägt Sidequest eher etwas drinnen vor. Sonnenuntergang und Temperatur fließen mit ein.',
+  },
+  {
+    icon: '🧭',
+    title: 'Passender Radius',
+    text: 'Zu Fuß, mit dem Rad, den Öffis oder dem Auto: Der Suchradius richtet sich danach, wie du unterwegs bist.',
+  },
+  {
+    icon: '💶',
+    title: 'Dein Budget',
+    text: 'Von gratis bis 50 € pro Person. Die Quest bleibt in dem Rahmen, den du vorgibst.',
+  },
+  {
+    icon: '👯',
+    title: 'Solo oder Gruppe',
+    text: 'Bis zu zehn Leute, eine Mission. Ab zwei Personen gibt es Bonus-XP.',
+  },
+  {
+    icon: '📴',
+    title: 'Auch offline',
+    text: 'Abgehakte Schritte werden gespeichert und synchronisiert, sobald du wieder Netz hast.',
+  },
+]
+
+function Features() {
+  return (
+    <section className="section section-tint" id="erwartet" aria-labelledby="erwartet-title">
+      <div className="container">
+        <SectionHeader
+          id="erwartet-title"
+          no="02"
+          kicker="Was dich erwartet"
+          title={
+            <>
+              Keine Ideen-Listen. <span className="mark mark-pink">Echte Missionen.</span>
+            </>
+          }
+          lead="Jede Quest hat einen echten Ort, eine Dauer, Kosten und klare Schritte. Das Backend prüft jede Antwort der KI, bevor du sie siehst."
+        />
+        <ul className="feature-grid">
+          {FEATURES.map((f, i) => (
+            <li key={f.title} className="feature-card" data-reveal style={delay((i % 3) * 100)}>
+              <span className="feature-icon" aria-hidden="true">
+                {f.icon}
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Fortschritt ---------- */
+
+function Progress() {
+  const xp = [
+    ['●', 'Leicht', '150 XP'],
+    ['●●', 'Mittel', '300 XP'],
+    ['●●●', 'Schwer', '450 XP'],
+    ['👯', 'Ab 2 Personen', '+50 XP'],
+  ]
+  return (
+    <section className="section" id="fortschritt" aria-labelledby="fortschritt-title">
+      <div className="container progress-grid">
+        <div>
+          <SectionHeader
+            id="fortschritt-title"
+            no="03"
+            kicker="Fortschritt"
+            title={
+              <>
+                Jede Quest zählt. <span className="mark mark-blue">Wirklich.</span>
+              </>
+            }
+            lead="XP gibt es fürs Abschließen, berechnet vom Backend. Schwierigere Quests bringen mehr. Wer jede Woche rausgeht, baut seinen Streak auf."
+          />
+          <table className="xp-table" data-reveal>
+            <caption className="sr-only">XP pro Quest</caption>
+            <tbody>
+              {xp.map(([icon, label, value]) => (
+                <tr key={label}>
+                  <td className="mono">{icon}</td>
+                  <th scope="row">{label}</th>
+                  <td className="mono">{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="profile-demo" data-reveal style={delay(150)} aria-hidden="true">
+          <div className="profile-demo-head">
+            <span className="avatar">M</span>
+            <div>
+              <p className="profile-demo-name">mia_draussen</p>
+              <span className="pill pill-lime mono">Level 4</span>
+            </div>
+          </div>
+          <div className="levelbar-track">
+            <div className="levelbar-fill" style={{ width: '64%' }} />
+          </div>
+          <p className="levelbar-text">1.920 / 2.400 XP bis Level 5</p>
+          <div className="profile-demo-stats">
+            <div>
+              <strong>14</strong>
+              <span>Quests</span>
+            </div>
+            <div>
+              <strong>🔥 5</strong>
+              <span>Wochen</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span>Diese Woche</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- FAQ ---------- */
+
+const FAQ = [
+  {
+    q: 'Woher kommen die Orte?',
+    a: 'Aus OpenStreetMap. Sidequest sucht passende Orte rund um deinen Standort und gibt nur diese an die KI weiter. So landest du nie an einem erfundenen Ort.',
+  },
+  {
+    q: 'Was, wenn mir eine Quest nicht gefällt?',
+    a: 'Tippe auf „Andere Quest“ und sag optional, warum. Wenn ein Ort geschlossen war, wird er für 30 Tage nicht mehr vorgeschlagen.',
+  },
+  {
+    q: 'Brauche ich unterwegs Internet?',
+    a: 'Nein. Schritte kannst du auch ohne Netz abhaken, sie werden gespeichert und übertragen, sobald du wieder online bist.',
+  },
+  {
+    q: 'Wie lange dauert es, bis eine Quest da ist?',
+    a: 'Die Quest-Texte schreibt ein lokales Sprachmodell. Je nach Rechner dauert das bis zu einer Minute. Dafür bekommst du eine Mission, die wirklich passt.',
+  },
+  {
+    q: 'Bekomme ich XP, wenn ich abbreche?',
+    a: 'Nein, XP gibt es nur fürs Abschließen. Die Quest bleibt aber in deiner Historie.',
+  },
+]
+
+function Faq() {
+  return (
+    <section className="section section-tint" id="faq" aria-labelledby="faq-title">
+      <div className="container faq-wrap">
+        <div className="faq-head" data-reveal>
+          <p className="kicker">
+            <span className="kicker-no">04</span>
+            FAQ
+          </p>
+          <h2 id="faq-title" className="h2">
+            Fragen? <span className="mark mark-orange">Antworten.</span>
+          </h2>
+        </div>
+        <div className="faq-list">
+          {FAQ.map((item, i) => (
+            <details key={item.q} className="faq-item" data-reveal style={delay(i * 60)}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Cta() {
+  return (
+    <section className="cta" aria-labelledby="cta-title">
+      <div className="container">
+        <div className="cta-card" data-reveal>
+          <h2 id="cta-title" className="h2">
+            Dein freier Nachmittag wartet.
+          </h2>
+          <p>Konto anlegen, drei Fragen beantworten, erste Quest starten.</p>
+          <div className="hero-actions">
+            <Link to="/registrieren" className="btn btn-dark btn-lg">
+              Jetzt loslegen →
+            </Link>
+            <Link to="/anmelden" className="btn btn-secondary btn-lg">
+              Ich hab schon ein Konto
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container site-footer-inner">
+        <Logo />
+        <p className="mono">Stop scrolling. Start living.</p>
+      </div>
+    </footer>
   )
 }
 
@@ -301,8 +530,14 @@ export function LandingPage() {
       <SiteNav />
       <main>
         <Hero />
+        <Marquee />
         <HowItWorks />
+        <Features />
+        <Progress />
+        <Faq />
+        <Cta />
       </main>
+      <Footer />
     </div>
   )
 }
